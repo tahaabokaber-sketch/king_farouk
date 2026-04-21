@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="checkout_page_title">إتمام الطلب الملكي | مطعم الملك فاروق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+    <div class="bg-fixed-layer" style="background-image: url('images/4.jpeg');"></div>
+    <div class="vignette-overlay"></div>
+
+    <div class="checkout-nav">
+        <a href="index.html" class="nav-btn-glass"><i class="fas fa-home"></i> <span data-key="nav_home">الرئيسية</span></a>
+        <a href="menu.html" class="nav-btn-glass"><i class="fas fa-utensils"></i> <span data-key="nav_menu">المنيو</span></a>
+        <a href="cart.html" class="nav-btn-glass"><i class="fas fa-shopping-cart"></i> <span data-key="nav_cart">السلة</span></a>
+    </div>
+
+    <main class="checkout-container">
+        <header class="menu-header">
+            <h1 class="font-luxury" data-key="checkout_header">تأكيد الطلب</h1>
+            <div class="fancy-divider"><span></span><i class="fas fa-file-invoice-dollar"></i><span></span></div>
+        </header>
+
+        <div class="cart-glass-box checkout-form-box">
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> <span data-key="label_name">الاسم بالكامل</span></label>
+                    <input type="text" id="userName" data-i18n-placeholder="placeholder_name" placeholder="اكتب اسمك هنا..." required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> <span data-key="label_phone">رقم الموبايل (11 رقم)</span></label>
+                    <input type="tel" id="userPhone" pattern="[0-9]{11}" placeholder="01xxxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-key="label_order_type">مكان الاستلام</span></label>
+                    <select id="orderType" onchange="toggleOrderType()" required>
+                        <option value="" disabled selected data-key="opt_choose">اختر مكان الاستلام...</option>
+                        <option value="hall" data-key="opt_hall">تجهيز في الصالة</option>
+                        <option value="delivery" data-key="opt_delivery">دليفري (توصيل للمنزل)</option>
+                    </select>
+                </div>
+
+                <div id="addressSection" class="form-group hidden-section">
+                    <label><i class="fas fa-home"></i> <span data-key="label_address">العنوان بالتفصيل</span></label>
+                    <textarea id="userAddress" data-i18n-placeholder="placeholder_address" placeholder="اسم الشارع، رقم العمارة، الدور، علامة مميزة..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> <span data-key="label_payment">طريقة الدفع</span></label>
+                    <select id="paymentMethod" onchange="togglePaymentDetails()" required>
+                        <option value="cash" data-key="pay_cash">كاش عند الاستلام</option>
+                        <option value="wallet" data-key="pay_wallet">محفظة إلكترونية (فودافون كاش)</option>
+                        <option value="instapay" data-key="pay_instapay">انستا باي (InstaPay)</option>
+                    </select>
+                </div>
+
+                <div id="walletDetails" class="payment-info-box hidden-section">
+                    <p class="payment-msg"><span data-key="wallet_msg">برجاء التحويل على رقم:</span> <strong>010XXXXXXXX</strong></p>
+                    <label data-key="upload_ss">ارفق صورة التحويل:</label>
+                    <input type="file" id="walletReceipt" accept="image/*">
+                </div>
+
+                <div id="instapayDetails" class="payment-info-box hidden-section">
+                    <p class="payment-msg"><span data-key="instapay_msg">رابط الدفع:</span> <strong>username@instapay</strong></p>
+                    <label data-key="upload_ss">ارفق سكرين التحويل:</label>
+                    <input type="file" id="instapayReceipt" accept="image/*">
+                </div>
+
+                <div class="order-summary-mini">
+                    <span data-key="total_to_pay">إجمالي المطلوب دفعه:</span>
+                    <span id="finalPrice">0 EGP</span>
+                </div>
+
+                <button type="submit" class="btn-checkout-red">
+                   <span data-key="btn_confirm">تأكيد وإرسال الطلب</span> <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // 1. قاموس الترجمة الموحد
+        const translations = {
+            ar: {
+                checkout_page_title: "إتمام الطلب الملكي | مطعم الملك فاروق",
+                nav_home: "الرئيسية",
+                nav_menu: "المنيو",
+                nav_cart: "السلة",
+                checkout_header: "تأكيد الطلب",
+                label_name: "الاسم بالكامل",
+                placeholder_name: "اكتب اسمك هنا...",
+                label_phone: "رقم الموبايل (11 رقم)",
+                label_order_type: "مكان الاستلام",
+                opt_choose: "اختر مكان الاستلام...",
+                opt_hall: "تجهيز في الصالة",
+                opt_delivery: "دليفري (توصيل للمنزل)",
+                label_address: "العنوان بالتفصيل",
+                placeholder_address: "اسم الشارع، رقم العمارة، الدور، علامة مميزة...",
+                label_payment: "طريقة الدفع",
+                pay_cash: "كاش عند الاستلام",
+                pay_wallet: "محفظة إلكترونية (فودافون كاش)",
+                pay_instapay: "انستا باي (InstaPay)",
+                wallet_msg: "برجاء التحويل على رقم:",
+                instapay_msg: "رابط الدفع:",
+                upload_ss: "ارفق صورة التحويل:",
+                total_to_pay: "إجمالي المطلوب دفعه:",
+                btn_confirm: "تأكيد وإرسال الطلب",
+                success_alert: "تم استلام طلبك بنجاح يا باشا! جاري التجهيز..."
+            },
+            en: {
+                checkout_page_title: "Royal Checkout | King Farouk Restaurant",
+                nav_home: "Home",
+                nav_menu: "Menu",
+                nav_cart: "Cart",
+                checkout_header: "Order Confirmation",
+                label_name: "Full Name",
+                placeholder_name: "Enter your name...",
+                label_phone: "Mobile Number (11 digits)",
+                label_order_type: "Pickup Method",
+                opt_choose: "Choose pickup method...",
+                opt_hall: "Dine-in (Hall)",
+                opt_delivery: "Home Delivery",
+                label_address: "Detailed Address",
+                placeholder_address: "Street name, building no, floor, landmark...",
+                label_payment: "Payment Method",
+                pay_cash: "Cash on Delivery",
+                pay_wallet: "E-Wallet (Vodafone Cash)",
+                pay_instapay: "InstaPay",
+                wallet_msg: "Please transfer to:",
+                instapay_msg: "Payment Link:",
+                upload_ss: "Upload transfer screenshot:",
+                total_to_pay: "Total Amount:",
+                btn_confirm: "Confirm & Send Order",
+                success_alert: "Your order has been received successfully! Preparing now..."
+            }
+        };
+
+        // 2. دالة تطبيق اللغة والاتجاه
+        function applyCheckoutLanguage() {
+            const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            // ترجمة النصوص
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.innerText = translations[lang][key];
+            });
+
+            // ترجمة الـ Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+        }
+
+        // 3. منطق السعر وإدارة النموذج (الكود الأصلي بتاعك مع تعديلات بسيطة)
+        function loadFinalPrice() {
+            let cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+            let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('finalPrice').innerText = total + " EGP";
+        }
+
+        window.toggleOrderType = function() {
+            const type = document.getElementById('orderType').value;
+            const address = document.getElementById('addressSection');
+            if(type === 'delivery') {
+                address.classList.remove('hidden-section');
+                document.getElementById('userAddress').required = true;
+            } else {
+                address.classList.add('hidden-section');
+                document.getElementById('userAddress').required = false;
+            }
+        }
+
+        window.togglePaymentDetails = function() {
+            const method = document.getElementById('paymentMethod').value;
+            document.getElementById('walletDetails').classList.add('hidden-section');
+            document.getElementById('instapayDetails').classList.add('hidden-section');
+
+            if(method === 'wallet') {
+                document.getElementById('walletDetails').classList.remove('hidden-section');
+            } else if(method === 'instapay') {
+                document.getElementById('instapayDetails').classList.remove('hidden-section');
+            }
+        }
+
+        document.getElementById('checkoutForm').onsubmit = function(e) {
+            e.preventDefault();
+            const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+            let paymentMethod = document.getElementById('paymentMethod').value;
+            let receiptFile = null;
+
+            if (paymentMethod === 'wallet' && document.getElementById('walletReceipt')) {
+                receiptFile = document.getElementById('walletReceipt').files[0];
+            } else if (paymentMethod === 'instapay' && document.getElementById('instapayReceipt')) {
+                receiptFile = document.getElementById('instapayReceipt').files[0];
+            }
+
+            if (receiptFile) {
+                let reader = new FileReader();
+                reader.onload = function(event) {
+                    saveOrder(event.target.result);
+                };
+                reader.readAsDataURL(receiptFile);
+            } else {
+                saveOrder(null);
+            }
+
+            function saveOrder(receiptDataUrl) {
+                let cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+                let orders = JSON.parse(localStorage.getItem('kingFaroukOrders')) || [];
+                let currentOrderId = parseInt(localStorage.getItem('kingFaroukOrderIdCounter')) || 1;
+                
+                let newOrder = {
+                    id: currentOrderId,
+                    date: new Date().toISOString(),
+                    customerName: document.getElementById('userName').value,
+                    phone: document.getElementById('userPhone').value,
+                    orderType: document.getElementById('orderType').value,
+                    address: document.getElementById('userAddress').value,
+                    paymentMethod: paymentMethod,
+                    receipt: receiptDataUrl,
+                    cart: cart,
+                    totalPrice: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    status: 'تم الاستلام'
+                };
+                
+                orders.push(newOrder);
+                localStorage.setItem('kingFaroukOrders', JSON.stringify(orders));
+                localStorage.setItem('kingFaroukOrderIdCounter', currentOrderId + 1);
+
+                alert(translations[lang].success_alert);
+                localStorage.removeItem('kingFaroukCart');
+                window.location.href = "index.html";
+            }
+        };
+
+        // التشغيل عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            applyCheckoutLanguage();
+            loadFinalPrice();
+        });
+    </script>
+</body>
+</html>

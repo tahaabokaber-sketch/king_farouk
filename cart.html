@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="cart_page_title">سلة المشتريات الملكية | مطعم الملك فاروق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+    <div class="bg-fixed-layer" style="background-image: url('images/4.jpeg');"></div>
+    <div class="vignette-overlay"></div>
+
+    <div class="cart-nav-buttons">
+        <a href="index.html" class="nav-btn-glass"><i class="fas fa-home"></i> <span data-key="nav_home">الرئيسية</span></a>
+        <a href="menu.html" class="nav-btn-glass"><i class="fas fa-utensils"></i> <span data-key="nav_back_menu">العودة للمنيو</span></a>
+    </div>
+
+    <main class="cart-container">
+        <header class="menu-header">
+            <h1 class="font-luxury" style="font-size: 3rem;" data-key="cart_header">طلبك الملكى فى قصر الملوك</h1>
+            <div class="fancy-divider"><span></span><i class="fas fa-shopping-basket"></i><span></span></div>
+        </header>
+
+        <div class="cart-glass-box">
+            <div id="cart-items-list">
+                </div>
+
+            <div class="cart-summary">
+                <div class="total-row">
+                    <span data-key="total_bill">إجمالي الفاتورة:</span>
+                    <span id="cart-total-price">0 EGP</span>
+                </div>
+                <button onclick="window.location.href='checkout.html'" class="btn-checkout-red">
+                    <span data-key="btn_complete">استكمال الطلب</span> <i class="fas fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+<script>
+    /* محرك الترجمة وسلة المشتريات الموحد
+       إعداد وتطوير: البشمهندس طه
+    */
+
+    // 1. قاموس الترجمة لصفحة السلة (بما في ذلك أسماء الأصناف)
+    const translations = {
+        ar: {
+            cart_page_title: "سلة المشتريات الملكية | مطعم الملك فاروق",
+            nav_home: "الرئيسية",
+            nav_back_menu: "العودة للمنيو",
+            cart_header: "طلبك الملكى فى قصر الملوك",
+            total_bill: "إجمالي الفاتورة:",
+            btn_complete: "استكمال الطلب",
+            empty_msg: "سلتك فارغة حالياً",
+            // ترجمة الأصناف
+            "فطار الملك فاروق": "فطار الملك فاروق",
+            "ساندوتش كفتة مشوية": "ساندوتش كفتة مشوية",
+            "شوربة سي فود ملكي": "شوربة سي فود ملكي",
+            "طاجن موزة بالبصل": "طاجن موزة بالبصل",
+            "صينية الوليمة الملكية": "صينية الوليمة الملكية",
+            "باستا نجرسكو بالدجاج": "باستا نجرسكو بالدجاج",
+            "صيد اليوم (سنجاري)": "صيد اليوم (سنجاري)",
+            "موهيتو بلو لاجون": "موهيتو بلو لاجون",
+            "أرز باللبن فاروق": "أرز باللبن فاروق"
+        },
+        en: {
+            cart_page_title: "Royal Shopping Cart | King Farouk",
+            nav_home: "Home",
+            nav_back_menu: "Back to Menu",
+            cart_header: "Your Royal Order in the Palace",
+            total_bill: "Total Bill:",
+            btn_complete: "Complete Order",
+            empty_msg: "Your cart is currently empty",
+            // Item Translations
+            "فطار الملك فاروق": "King Farouk Breakfast",
+            "ساندوتش كفتة مشوية": "Grilled Kofta Sandwich",
+            "شوربة سي فود ملكي": "Royal Seafood Soup",
+            "طاجن موزة بالبصل": "Lamb Moza Tagine",
+            "صينية الوليمة الملكية": "Royal Feast Tray",
+            "باستا نجرسكو بالدجاج": "Chicken Negresco Pasta",
+            "صيد اليوم (سنجاري)": "Daily Catch (Singari)",
+            "موهيتو بلو لاجون": "Blue Lagoon Mojito",
+            "أرز باللبن فاروق": "Farouk Rice Pudding"
+        }
+    };
+
+    // 2. تطبيق اللغة والاتجاه
+    function applyCartLanguage() {
+        const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if (translations[lang][key]) {
+                const icon = el.querySelector('i');
+                if (icon) {
+                    el.innerHTML = '';
+                    el.appendChild(icon);
+                    el.appendChild(document.createTextNode(' ' + translations[lang][key]));
+                } else {
+                    el.innerText = translations[lang][key];
+                }
+            }
+        });
+    }
+
+    // 3. عرض محتويات السلة
+    function renderCart() {
+        const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+        const cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+        const container = document.getElementById('cart-items-list');
+        const totalElement = document.getElementById('cart-total-price');
+        let total = 0;
+
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="empty-msg">${translations[lang].empty_msg}</div>`;
+            totalElement.innerText = "0 EGP";
+            return;
+        }
+
+        container.innerHTML = cart.map((item, index) => {
+            total += (item.price * item.quantity);
+            
+            // ترجمة اسم المنتج برمجياً
+            const translatedName = translations[lang][item.name] || item.name;
+
+            const imageTag = item.image 
+                ? `<img src="${item.image}" class="item-thumb">` 
+                : `<div style="width:10px"></div>`; 
+
+            return `
+            <div class="cart-item">
+                <div class="item-info">
+                    ${imageTag}
+                    <div>
+                        <h4>${translatedName}</h4>
+                        <p style="color:var(--amber)">${item.price} EGP</p>
+                    </div>
+                </div>
+                <div class="item-controls">
+                    <button class="qty-btn plus" onclick="updateQty(${index}, 1)">+</button>
+                    <span class="qty-num">${item.quantity}</span>
+                    <button class="qty-btn minus" onclick="updateQty(${index}, -1)">-</button>
+                    <button class="delete-btn" onclick="removeItem(${index})"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`;
+        }).join('');
+
+        totalElement.innerText = total + " EGP";
+    }
+
+    // تحديث الكمية
+    window.updateQty = function(index, change) {
+        let cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+        if (cart[index].quantity + change > 0) {
+            cart[index].quantity += change;
+            localStorage.setItem('kingFaroukCart', JSON.stringify(cart));
+            renderCart();
+        }
+    }
+
+    // حذف المنتج
+    window.removeItem = function(index) {
+        let cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+        cart.splice(index, 1);
+        if (cart.length === 0) {
+            localStorage.removeItem('kingFaroukCart');
+        } else {
+            localStorage.setItem('kingFaroukCart', JSON.stringify(cart));
+        }
+        renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        applyCartLanguage();
+        renderCart();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مطعم الملك فاروق - المذاق الملكي في قلب الصعيد">
+    <title data-key="site_title">الملك فاروق | المذاق الملكي</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,900&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-fixed-layer" id="bgSlider"></div>
+    <div class="vignette-overlay"></div>
+    <div class="noise-overlay"></div>
+
+    <aside class="social-sidebar">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <div class="sidebar-line"></div>
+    </aside>
+
+    <nav class="nav-premium">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <span class="logo-icon"><i class="fas fa-crown"></i></span>
+                <div class="logo" data-key="logo">الملك فاروق</div>
+            </div>
+            
+            <ul class="nav-links-desktop">
+                <li><a href="#home" class="nav-link active" data-key="nav_home">الرئيسية</a></li>
+                <li><a href="#about" class="nav-link" data-key="nav_about">قصتنا</a></li>
+                <li><a href="#specialties" class="nav-link" data-key="nav_specialties">تخصصنا</a></li>
+                <li><a href="menu.html" class="nav-link" data-key="nav_menu">المينيو</a></li>
+                <li><a href="#location" class="nav-link" data-key="nav_location">موقعنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="langBtn" class="lang-toggle-btn" onclick="toggleLanguage()">En</button>
+                <a href="#" class="btn-royal-sm">
+                    <i class="fas fa-user-circle"></i> <span data-key="btn_login">تسجيل دخول</span>
+                </a>
+                <div class="mobile-hamburger" id="openMenu">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="side-drawer">
+        <div class="drawer-header">
+            <div class="logo" data-key="logo">الملك فاروق</div>
+            <div class="close-drawer" id="closeMenu"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="drawer-body">
+            <p class="drawer-label" data-key="menu_label">اكتشف القائمة</p>
+            <nav class="drawer-nav">
+                <a href="menu.html" class="drawer-link mobile-only-login"><i class="fas fa-user-circle"></i> <span data-key="btn_login">تسجيل دخول</span></a>
+                <a href="#home" class="drawer-link"><i class="fas fa-home"></i> <span data-key="nav_home">الرئيسية</span></a>
+                <a href="menu.html" class="drawer-link"><i class="fas fa-utensils"></i> <span data-key="nav_menu_long">المينيو الفاخر</span></a>
+                <a href="#about" class="drawer-link"><i class="fas fa-history"></i> <span data-key="nav_about_long">قصتنا الملكية</span></a>
+                <a href="#location" class="drawer-link"><i class="fas fa-map-marked-alt"></i> <span data-key="nav_location">موقعنا</span></a>
+            </nav>
+        </div>
+        <div class="drawer-footer">
+            <div class="social-icons-row">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-badge" data-key="hero_tag">ROYAL TASTE - SINCE 2026</div>
+                <h1 class="hero-title font-luxury">
+                    <span data-key="hero_title_part1">سحر</span> <span class="text-gradient" data-key="hero_title_part2">المذاق الملكي</span>
+                </h1>
+                <p class="hero-description" data-key="hero_desc">
+                    من قلب سوهاج وعبر فندق الفنار، نقدم لكم تجربة طعام أسطورية تنسج خيوط السعادة في كل طبق، بإشراف أمهر طهاة القصر.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="menu.html" class="btn-royal-lg">
+                        <span data-key="btn_explore">تصفح المينيو</span> <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <a href="#location" class="btn-glass-lg">
+                        <i class="fas fa-compass"></i> <span data-key="nav_location">موقعنا</span>
+                    </a>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="mouse"></div>
+                    <p>Scroll</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-modern">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="main-frame">
+                            <img src="images/3.jpeg" alt="الملك فاروق">
+                            <div class="floating-badge">
+                                <h3>10+</h3>
+                                <p data-key="exp_years">سنوات خبرة</p>
+                            </div>
+                        </div>
+                        <div class="decoration-dots"></div>
+                    </div>
+                    <div class="about-text-content">
+                        <h4 class="sub-title" data-key="nav_about">قصتنا</h4>
+                        <h2 class="main-title" data-key="about_h2">لماذا مطعم الملك فاروق؟</h2>
+                        <div class="text-block">
+                            <p data-key="about_p">
+                                نؤمن أن الطعام هو لغة الحب، لذلك نختار مكوناتنا بعناية فائقة من مزارعنا الخاصة. لحوم بلدية، خضروات طازجة، وتوابل سرية توارثناها لنقدم لكم تجربة لا تنسى على كورنيش سوهاج.
+                            </p>
+                        </div>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> <span data-key="f1">خدمة ملكية 5 نجوم</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="f2">إطلالة ساحرة على النيل</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-key="f3">أجود أنواع اللحوم البلدية</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="specialties" class="specialties-section">
+            <div class="section-header center">
+                <h2 class="font-luxury" data-key="nav_specialties">تخصصاتنا الفريدة</h2>
+                <div class="fancy-divider"><span></span><i class="fas fa-utensils"></i><span></span></div>
+            </div>
+            <div class="spec-cards-container">
+                <div class="spec-card-modern">
+                    <div class="card-bg" style="background-image: url('images/1.jpeg');"></div>
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-fire"></i></div>
+                        <h3 data-key="spec1_title">المشويات الملكية</h3>
+                        <p data-key="spec1_desc">تُشوى على الفحم الطبيعي لتمنحك المذاق المصري الأصيل.</p>
+                        <a href="menu.html" class="card-link" data-key="btn_more">المزيد</a>
+                    </div>
+                </div>
+                <div class="spec-card-modern">
+                    <div class="card-bg" style="background-image: url('images/2.jpeg');"></div>
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-hamburger"></i></div>
+                        <h3 data-key="spec2_title">ركن البرجر الفاخر</h3>
+                        <p data-key="spec2_desc">قطع لحم منتقاة بعناية مع صوصاتنا السرية الخاصة.</p>
+                        <a href="menu.html" class="card-link" data-key="btn_more">المزيد</a>
+                    </div>
+                </div>
+                <div class="spec-card-modern">
+                    <div class="card-bg" style="background-image: url('images/5.jpeg');"></div>
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-ice-cream"></i></div>
+                        <h3 data-key="spec3_title">الحلويات الشرقية</h3>
+                        <p data-key="spec3_desc">مذاق يسحر القلوب من أيدي خبراء الحلويات في الصعيد.</p>
+                        <a href="menu.html" class="card-link" data-key="btn_more">المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="location" class="location-section">
+            <div class="container">
+                <div class="location-glass-card">
+                    <div class="loc-info">
+                        <h2 data-key="nav_location">موقعنا</h2>
+                        <div class="info-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p data-key="loc_full_address">سوهاج - الكورنيش الغربي - فندق الفنار - الدور الرابع (بجوار البنك الأهلي)</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4 data-key="work_hours_title">ساعات العمل</h4>
+                                <p data-key="work_hours">نستقبلكم يومياً من 12:00 م حتى 1:00 ص</p>
+                            </div>
+                        </div>
+                        <div class="btn-map-link">
+                            <a href="https://google.com/maps" target="_blank" class="btn-royal-sm">
+                                <i class="fas fa-directions"></i> <span data-key="btn_map">افتح في تطبيق الخرائط</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="loc-visual-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.435728864701!2d31.6963!3d26.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDMzJzAwLjAiTiAzMcKwNDEnNDYuNyJF!5e0!3m2!1sen!2seg!4v1620000000000!5m2!1sen!2seg" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-premium">
+        <div class="footer-top">
+            <div class="footer-grid">
+                <div class="footer-col brand">
+                    <div class="logo" data-key="logo">الملك فاروق</div>
+                    <p data-key="footer_brand_desc">نحن نسعى دائماً لتقديم الأفضل لعملائنا، المذاق الملكي ليس مجرد شعار، بل هو وعد نقطعه على أنفسنا.</p>
+                </div>
+                <div class="footer-col links">
+                    <h4 data-key="links_title">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home" data-key="nav_home">الرئيسية</a></li>
+                        <li><a href="menu.html" data-key="nav_menu">المينيو</a></li>
+                        <li><a href="#about" data-key="nav_about">قصتنا</a></li>
+                        <li><a href="#location" data-key="nav_location">موقعنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact">
+                    <h4 data-key="contact_us">تواصل معنا</h4>
+                    <p data-key="footer_address">فندق الفنار، سوهاج، مصر</p>
+                    <p>info@kingfarouk.com</p>
+                    <div class="social-row">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span data-key="footer_rights">جميع الحقوق محفوظة لـ</span> <span>المهندس طه</span></p>
+        </div>
+    </footer>
+
+    <!-- Support Button & Modal -->
+    <button onclick="document.getElementById('supportModal').classList.add('active')" class="floating-support-btn">
+        <i class="fas fa-headset"></i>
+    </button>
+    <div class="modal" id="supportModal">
+        <div class="modal-content" style="max-width: 400px; padding: 25px;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                <h3 style="margin: 0; color: var(--primary-red);"><i class="fas fa-headset"></i> الدعم الفني</h3>
+                <button onclick="document.getElementById('supportModal').classList.remove('active')" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="supportForm">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--gray-text);" data-key="supp_name_lbl">الاسم</label>
+                    <input type="text" id="suppName" required style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 8px; outline: none; box-sizing: border-box;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--gray-text);" data-key="supp_phone_lbl">رقم الموبايل (11 رقم)</label>
+                    <input type="text" id="suppPhone" pattern="\d{11}" title="يجب إدخال 11 رقم" required style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 8px; outline: none; box-sizing: border-box;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--gray-text);" data-key="supp_type_lbl">نوع الرسالة</label>
+                    <select id="suppType" required style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 8px; outline: none; box-sizing: border-box;">
+                        <option value="شكوى" style="color: black;" data-key="supp_opt_comp">شكوى</option>
+                        <option value="استفسار" style="color: black;" data-key="supp_opt_inq">استفسار</option>
+                        <option value="ملاحظة" style="color: black;" data-key="supp_opt_note">ملاحظة</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--gray-text);" data-key="supp_msg_lbl">الرسالة</label>
+                    <textarea id="suppMsg" rows="4" required style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 8px; outline: none; box-sizing: border-box; resize: none;"></textarea>
+                </div>
+                <button type="submit" class="btn-royal-lg" style="width: 100%; justify-content: center; border: none; cursor: pointer;"><span data-key="supp_btn">إرسال</span> <i class="fas fa-paper-plane" style="margin-right: 8px;"></i></button>
+            </form>
+        </div>
+    </div>
+    <style>
+        .floating-support-btn { position: fixed; bottom: 30px; left: 30px; background: var(--primary-red); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: none; cursor: pointer; z-index: 1000; box-shadow: 0 4px 15px rgba(230,57,70,0.4); transition: 0.3s; }
+        .floating-support-btn:hover { transform: scale(1.1); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--navy-deep); width: 90%; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+    <script>
+        document.getElementById('supportForm').onsubmit = function(e) {
+            e.preventDefault();
+            let msgs = JSON.parse(localStorage.getItem('kingFaroukMessages')) || [];
+            msgs.push({
+                id: Date.now(),
+                date: new Date().toISOString(),
+                name: document.getElementById('suppName').value,
+                phone: document.getElementById('suppPhone').value,
+                type: document.getElementById('suppType').value,
+                message: document.getElementById('suppMsg').value
+            });
+            localStorage.setItem('kingFaroukMessages', JSON.stringify(msgs));
+            alert('تم إرسال رسالتك بنجاح، سنتواصل معك في أقرب وقت!');
+            document.getElementById('supportModal').classList.remove('active');
+            this.reset();
+        };
+    </script>
+
+    <script>
+        // 1. محرك الصور (Slider)
+        const images = [
+            'images/1.jpeg', 'images/2.jpeg', 'images/3.jpeg', 'images/4.jpeg', 'images/5.jpeg',
+            'images/6.jpeg', 'images/7.jpeg', 'images/8.jpeg', 'images/9.jpeg', 'images/10.jpeg'
+        ];
+        let current = 0;
+        const slider = document.getElementById('bgSlider');
+
+        function slide() {
+            if(slider) {
+                slider.style.opacity = '0'; 
+                setTimeout(() => {
+                    slider.style.backgroundImage = `url('${images[current]}')`;
+                    slider.style.opacity = '1';
+                    current = (current + 1) % images.length;
+                }, 1000);
+            }
+        }
+        setInterval(slide, 5000);
+        slide();
+
+        // 2. القائمة الجانبية
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const drawer = document.getElementById('mobile-menu');
+
+        if (openBtn && drawer) openBtn.onclick = () => drawer.classList.add('open');
+        if (closeBtn && drawer) closeBtn.onclick = () => drawer.classList.remove('open');
+
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.onclick = () => drawer.classList.remove('open');
+        });
+    </script>
+    <script>/* إعداد وتطوير: المهندس طه
+   المهمة: محرك الترجمة الموحد لمطعم الملك فاروق
+*/
+
+const translations = {
+    ar: {
+        site_title: "الملك فاروق | المذاق الملكي",
+        logo: "الملك فاروق",
+        nav_home: "الرئيسية",
+        nav_about: "قصتنا",
+        nav_about_long: "قصتنا الملكية",
+        nav_specialties: "تخصصنا",
+        nav_menu: "المينيو",
+        nav_menu_long: "المينيو الفاخر",
+        nav_location: "موقعنا",
+        btn_login: "تسجيل دخول",
+        menu_label: "اكتشف القائمة",
+        hero_tag: "ROYAL TASTE - SINCE 2026",
+        hero_title_part1: "سحر",
+        hero_title_part2: "المذاق الملكي",
+        hero_desc: "من قلب سوهاج وعبر فندق الفنار، نقدم لكم تجربة طعام أسطورية تنسج خيوط السعادة في كل طبق، بإشراف أمهر طهاة القصر.",
+        btn_explore: "تصفح المينيو",
+        exp_years: "سنوات خبرة",
+        about_h2: "لماذا مطعم الملك فاروق؟",
+        about_p: "نؤمن أن الطعام هو لغة الحب، لذلك نختار مكوناتنا بعناية فائقة من مزارعنا الخاصة. لحوم بلدية، خضروات طازجة، وتوابل سرية توارثناها لنقدم لكم تجربة لا تنسى على كورنيش سوهاج.",
+        f1: "خدمة ملكية 5 نجوم",
+        f2: "إطلالة ساحرة على النيل",
+        f3: "أجود أنواع اللحوم البلدية",
+        spec1_title: "المشويات الملكية",
+        spec1_desc: "تُشوى على الفحم الطبيعي لتمنحك المذاق المصري الأصيل.",
+        spec2_title: "ركن البرجر الفاخر",
+        spec2_desc: "قطع لحم منتقاة بعناية مع صوصاتنا السرية الخاصة.",
+        spec3_title: "الحلويات الشرقية",
+        spec3_desc: "مذاق يسحر القلوب من أيدي خبراء الحلويات في الصعيد.",
+        btn_more: "المزيد",
+        work_hours_title: "ساعات العمل",
+        work_hours: "نستقبلكم يومياً من 12:00 م حتى 1:00 ص",
+        loc_full_address: "سوهاج - الكورنيش الغربي - فندق الفنار - الدور الرابع (بجوار البنك الأهلي)",
+        btn_map: "افتح في تطبيق الخرائط",
+        links_title: "روابط سريعة",
+        contact_us: "تواصل معنا",
+        footer_brand_desc: "نحن نسعى دائماً لتقديم الأفضل لعملائنا، المذاق الملكي ليس مجرد شعار، بل هو وعد نقطعه على أنفسنا.",
+        footer_address: "فندق الفنار، سوهاج، مصر",
+        footer_rights: "جميع الحقوق محفوظة لـ",
+        supp_name_lbl: "الاسم",
+        supp_phone_lbl: "رقم الموبايل (11 رقم)",
+        supp_type_lbl: "نوع الرسالة",
+        supp_msg_lbl: "الرسالة",
+        supp_btn: "إرسال",
+        supp_opt_comp: "شكوى",
+        supp_opt_inq: "استفسار",
+        supp_opt_note: "ملاحظة"
+    },
+    en: {
+        site_title: "King Farouk | Royal Taste",
+        logo: "King Farouk",
+        nav_home: "Home",
+        nav_about: "Story",
+        nav_about_long: "Our Royal Story",
+        nav_specialties: "Specialties",
+        nav_menu: "Menu",
+        nav_menu_long: "Luxury Menu",
+        nav_location: "Location",
+        btn_login: "Login",
+        menu_label: "Discover Menu",
+        hero_tag: "ROYAL TASTE - SINCE 2026",
+        hero_title_part1: "Magic of",
+        hero_title_part2: "Royal Taste",
+        hero_desc: "From the heart of Sohag at Al-Fanar Hotel, we offer a legendary dining experience that weaves happiness into every dish, supervised by the finest palace chefs.",
+        btn_explore: "Explore Menu",
+        exp_years: "Years Experience",
+        about_h2: "Why King Farouk Restaurant?",
+        about_p: "We believe food is the language of love. We select our ingredients with extreme care from our own farms. Local meats, fresh vegetables, and secret spices for an unforgettable experience on the Sohag Nile.",
+        f1: "5-Star Royal Service",
+        f2: "Stunning Nile View",
+        f3: "Finest Local Meat Quality",
+        spec1_title: "Royal Grills",
+        spec1_desc: "Grilled on natural charcoal to give you the authentic Egyptian taste.",
+        spec2_title: "Premium Burger Corner",
+        spec2_desc: "Carefully selected meat cuts with our special secret sauces.",
+        spec3_title: "Oriental Sweets",
+        spec3_desc: "A taste that charms hearts from the hands of sweet experts in Upper Egypt.",
+        btn_more: "More",
+        work_hours_title: "Work Hours",
+        work_hours: "We welcome you daily from 12:00 PM to 1:00 AM",
+        loc_full_address: "Sohag - West Corniche - Al Fanar Hotel - 4th Floor (Next to NBE)",
+        btn_map: "Open in Maps",
+        links_title: "Quick Links",
+        contact_us: "Contact Us",
+        footer_brand_desc: "We always strive to provide the best for our customers. Royal Taste is not just a slogan, it is a promise we keep.",
+        footer_address: "Al Fanar Hotel, Sohag, Egypt",
+        footer_rights: "All Rights Reserved to",
+        supp_name_lbl: "Name",
+        supp_phone_lbl: "Mobile Number",
+        supp_type_lbl: "Message Type",
+        supp_msg_lbl: "Message",
+        supp_btn: "Send",
+        supp_opt_comp: "Complaint",
+        supp_opt_inq: "Inquiry",
+        supp_opt_note: "Note"
+    }
+};
+
+// دالة التبديل (Toggle)
+function toggleLanguage() {
+    const currentLang = localStorage.getItem('kingFaroukLang') === 'en' ? 'ar' : 'en';
+    applyLanguage(currentLang);
+}
+
+// دالة تطبيق اللغة
+function applyLanguage(lang) {
+    localStorage.setItem('kingFaroukLang', lang);
+    
+    // تغيير اتجاه الصفحة RTL / LTR
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
+
+    // تحديث نص الزرار
+    const langBtn = document.getElementById('langBtn');
+    if (langBtn) {
+        langBtn.innerText = (lang === 'ar') ? 'En' : 'العربية';
+    }
+
+    // ترجمة كل العناصر التي تحمل data-key
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (translations[lang][key]) {
+            el.innerText = translations[lang][key];
+        }
+    });
+}
+
+// التشغيل التلقائي عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('kingFaroukLang') || 'ar';
+    applyLanguage(savedLang);
+});
+</script>
+</body>
+</html>
+<style >
+    
+</style>

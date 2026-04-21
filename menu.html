@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="menu_page_title">قائمة الطعام الملكية | مطعم الملك فاروق</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+    <div class="bg-fixed-layer" style="background-image: url('images/4.jpeg');"></div>
+    <div class="vignette-overlay"></div>
+
+    <a href="index.html" class="back-to-home">
+        <i class="fas fa-arrow-right"></i> <span data-key="nav_home">الرئيسية</span>
+    </a>
+    <div class="cart-wrapper">
+    <a href="cart.html" class="cart-icon-btn" id="cartBtn">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-counter" id="cartCounter">0</span>
+    </a>
+</div>
+
+    <main class="menu-wrapper">
+        <header class="menu-header">
+            <div class="logo-icon"><i class="fas fa-crown"></i></div>
+            <h1 class="font-luxury" data-key="menu_header_title">قائمة المذاق الملكي</h1>
+            <p class="menu-note" data-key="menu_note">جميع الساندوتشات تُقدم مع البطاطس المقلية، المخلل، والكاتشب</p>
+            <div class="fancy-divider"><span></span><i class="fas fa-utensils"></i><span></span></div>
+        </header>
+
+        <nav class="menu-nav">
+            <div class="nav-scroll-container">
+                <button class="menu-tab active" data-filter="all" data-key="filter_all">الكل</button>
+                <button class="menu-tab" data-filter="breakfast" data-key="filter_breakfast">الإفطار (5-11 ص)</button>
+                <button class="menu-tab" data-filter="sandwiches" data-key="filter_sandwiches">الساندوتشات</button>
+                <button class="menu-tab" data-filter="soups" data-key="filter_soups">الحساء والمقبلات</button>
+                <button class="menu-tab" data-filter="special" data-key="filter_special">الأطباق الخاصة</button>
+                <button class="menu-tab" data-filter="grills" data-key="filter_grills">المشويات</button>
+                <button class="menu-tab" data-filter="italian" data-key="filter_italian">الركن الإيطالي</button>
+                <button class="menu-tab" data-filter="western" data-key="filter_western">الركن الغربي</button>
+                <button class="menu-tab" data-filter="drinks" data-key="filter_drinks">المشروبات</button>
+                <button class="menu-tab" data-filter="desserts" data-key="filter_desserts">الحلويات</button>
+            </div>
+        </nav>
+
+        <div class="menu-grid" id="menuGrid">
+
+            <div class="menu-card" data-category="breakfast">
+                <div class="card-img"><img src="images/6.jpeg" alt="فطور"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_breakfast_farouk">فطار الملك فاروق</h3>
+                        <span class="price">110 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_breakfast_farouk">فطير مشلتت، عسل نحل، قشطة، مش فلاحي، وبيض مدحرج.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="فطار الملك فاروق">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="sandwiches">
+                <div class="card-img"><img src="images/2.jpeg" alt="ساندوتش"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_kofta_sandwich">ساندوتش كفتة مشوية</h3>
+                        <span class="price">95 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_kofta_sandwich">كفتة بلدي على الفحم، طحينة، بقدونس. (يُقدم مع بطاطس ومخلل)</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="ساندوتش كفتة مشوية">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-category-title" data-category="soups"><h3 data-key="cat_soups">ركن الحساء والمقبلات</h3></div>
+            <div class="menu-card" data-category="soups">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_seafood_soup">شوربة سي فود ملكي</h3>
+                        <span class="price">150 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_seafood_soup">جمبري، سبيط، سمك فيليه، كريمة غنية وحساء فاخر.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="شوربة سي فود ملكي">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="special">
+                <div class="card-img"><img src="images/3.jpeg" alt="طاجن"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_moza_tagine">طاجن موزة بالبصل</h3>
+                        <span class="price">280 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_moza_tagine">لحم موزة ضاني، بصل أورما، طاجن فخار أصيل مطهو ببطء.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="طاجن موزة بالبصل">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="grills">
+                <div class="card-img"><img src="images/1.jpeg" alt="مشويات"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_royal_tray">صينية الوليمة الملكية</h3>
+                        <span class="price">1200 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_royal_tray">نصف تيس، كفتة، طرب، ممبار، أرز بسمتي بالمكسرات.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="صينية الوليمة الملكية">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="italian">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_negresco">باستا نجرسكو بالدجاج</h3>
+                        <span class="price">130 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_negresco">مكرونة فرن، قطع دجاج، صوص بشاميل كريمي، وموتزاريللا.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="باستا نجرسكو بالدجاج">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="western">
+                <div class="card-header">
+                    <h3 data-key="item_daily_catch">صيد اليوم (سنجاري)</h3>
+                    <span class="price" data-key="price_weight">حسب الوزن</span>
+                </div>
+                <p class="desc" data-key="desc_daily_catch">سمك ماكريل أو بوري طازج بالخلطة الإسكندرانية المميزة.</p>
+                <button class="btn-gold add-to-cart-btn" data-product="صيد اليوم">
+                    <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                </button>
+            </div>
+
+            <div class="menu-category-title" data-category="drinks"><h3 data-key="cat_drinks">ركن المشروبات والعصائر</h3></div>
+            <div class="menu-card" data-category="drinks">
+                <div class="card-img"><img src="images/5.jpeg" alt="مشروب"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_mojito">موهيتو بلو لاجون</h3>
+                        <span class="price">65 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_mojito">سفن آب، ليمون، نعناع طازج، وسيرب بلو لاجون منعش.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="موهيتو بلو لاجون">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="desserts">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 data-key="item_rice_pudding">أرز باللبن فاروق</h3>
+                        <span class="price">50 EGP</span>
+                    </div>
+                    <p class="desc" data-key="desc_rice_pudding">بالقشطة البلدي، العسل، والمكسرات المحمصة.</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="أرز باللبن فاروق">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="menu-footer">
+        <p>&copy; 2026 <span data-key="logo">مطعم الملك فاروق</span> - <span data-key="footer_rights_taha">تصميم البشمهندس طه</span></p>
+    </footer>
+    <div id="notification-container" class="notification-container"></div>
+
+<script>
+    /* محرك الترجمة الموحد وسلة المشتريات
+       إعداد وتطوير: البشمهندس طه
+    */
+
+    // 1. قاموس البيانات (عربي / إنجليزي)
+    const translations = {
+        ar: {
+            menu_page_title: "قائمة الطعام الملكية | مطعم الملك فاروق",
+            nav_home: "الرئيسية",
+            menu_header_title: "قائمة المذاق الملكي",
+            menu_note: "جميع الساندوتشات تُقدم مع البطاطس المقلية، المخلل، والكاتشب",
+            filter_all: "الكل",
+            filter_breakfast: "الإفطار (5-11 ص)",
+            filter_sandwiches: "الساندوتشات",
+            filter_soups: "الحساء والمقبلات",
+            filter_special: "الأطباق الخاصة",
+            filter_grills: "المشويات",
+            filter_italian: "الركن الإيطالي",
+            filter_western: "الركن الغربي",
+            filter_drinks: "المشروبات",
+            filter_desserts: "الحلويات",
+            btn_add: "إضافة للمنتج",
+            item_breakfast_farouk: "فطار الملك فاروق",
+            desc_breakfast_farouk: "فطير مشلتت، عسل نحل، قشطة، مش فلاحي، وبيض مدحرج.",
+            item_kofta_sandwich: "ساندوتش كفتة مشوية",
+            desc_kofta_sandwich: "كفتة بلدي على الفحم، طحينة، بقدونس. (يُقدم مع بطاطس ومخلل)",
+            cat_soups: "ركن الحساء والمقبلات",
+            item_seafood_soup: "شوربة سي فود ملكي",
+            desc_seafood_soup: "جمبري، سبيط، سمك فيليه، كريمة غنية وحساء فاخر.",
+            item_moza_tagine: "طاجن موزة بالبصل",
+            desc_moza_tagine: "لحم موزة ضاني، بصل أورما، طاجن فخار أصيل مطهو ببطء.",
+            item_royal_tray: "صينية الوليمة الملكية",
+            desc_royal_tray: "نصف تيس، كفتة، طرب، ممبار، أرز بسمتي بالمكسرات.",
+            item_negresco: "باستا نجرسكو بالدجاج",
+            desc_negresco: "مكرونة فرن، قطع دجاج، صوص بشاميل كريمي، وموتزاريللا.",
+            item_daily_catch: "صيد اليوم (سنجاري)",
+            price_weight: "حسب الوزن",
+            desc_daily_catch: "سمك ماكريل أو بوري طازج بالخلطة الإسكندرانية المميزة.",
+            cat_drinks: "ركن المشروبات والعصائر",
+            item_mojito: "موهيتو بلو لاجون",
+            desc_mojito: "سفن آب، ليمون، نعناع طازج، وسيرب بلو لاجون منعش.",
+            item_rice_pudding: "أرز باللبن فاروق",
+            desc_rice_pudding: "بالقشطة البلدي، العسل، والمكسرات المحمصة.",
+            logo: "مطعم الملك فاروق",
+            footer_rights_taha: "تصميم البشمهندس طه",
+            added_msg: "تم إضافة المنتج بنجاح"
+        },
+        en: {
+            menu_page_title: "Royal Menu | King Farouk Restaurant",
+            nav_home: "Home",
+            menu_header_title: "Royal Taste Menu",
+            menu_note: "All sandwiches are served with fries, pickles, and ketchup",
+            filter_all: "All",
+            filter_breakfast: "Breakfast (5-11 AM)",
+            filter_sandwiches: "Sandwiches",
+            filter_soups: "Soups & Apps",
+            filter_special: "Special Dishes",
+            filter_grills: "Grills",
+            filter_italian: "Italian Corner",
+            filter_western: "Western Corner",
+            filter_drinks: "Drinks",
+            filter_desserts: "Desserts",
+            btn_add: "Add to Cart",
+            item_breakfast_farouk: "King Farouk Breakfast",
+            desc_breakfast_farouk: "Feteer Meshaltet, honey, cream, farm cheese, and boiled-fried eggs.",
+            item_kofta_sandwich: "Grilled Kofta Sandwich",
+            desc_kofta_sandwich: "Charcoal-grilled kofta, tahini, parsley. (Served with fries)",
+            cat_soups: "Soups & Appetizers",
+            item_seafood_soup: "Royal Seafood Soup",
+            desc_seafood_soup: "Shrimp, squid, fillet fish, rich cream, and luxury broth.",
+            item_moza_tagine: "Moza Tagine with Onions",
+            desc_moza_tagine: "Lamb shank meat, small onions, authentic clay pot slow-cooked.",
+            item_royal_tray: "Royal Feast Tray",
+            desc_royal_tray: "Half goat, kofta, tarab, mombar, basmati rice with nuts.",
+            item_negresco: "Chicken Negresco Pasta",
+            desc_negresco: "Oven pasta, chicken pieces, creamy béchamel, and mozzarella.",
+            item_daily_catch: "Daily Catch (Singari)",
+            price_weight: "By Weight",
+            desc_daily_catch: "Fresh mackerel or mullet with special Alexandrian mix.",
+            cat_drinks: "Drinks & Juices",
+            item_mojito: "Blue Lagoon Mojito",
+            desc_mojito: "7-Up, lemon, fresh mint, and refreshing blue lagoon syrup.",
+            item_rice_pudding: "Farouk Rice Pudding",
+            desc_rice_pudding: "With local cream, honey, and roasted nuts.",
+            logo: "King Farouk Restaurant",
+            footer_rights_taha: "Designed by Eng. Taha",
+            added_msg: "Product added successfully"
+        }
+    };
+
+    // 2. وظيفة تطبيق اللغة (تلقائياً)
+    function applyCurrentLanguage() {
+        const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+        
+        // تغيير اتجاه الصفحة
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+
+        // ترجمة كل العناصر
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if (translations[lang][key]) {
+                // لو العنصر جواه أيقونة، نحافظ عليها
+                const icon = el.querySelector('i');
+                if (icon) {
+                    el.innerHTML = '';
+                    el.appendChild(icon);
+                    el.appendChild(document.createTextNode(' ' + translations[lang][key]));
+                } else {
+                    el.innerText = translations[lang][key];
+                }
+            }
+        });
+    }
+
+    // 3. إدارة سلة المشتريات
+    let cart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+
+    function updateCartUI() {
+        const counter = document.getElementById('cartCounter');
+        const freshCart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+        if (counter) {
+            const totalItems = freshCart.reduce((sum, item) => sum + item.quantity, 0);
+            counter.innerText = totalItems;
+            counter.style.transform = "scale(1.4)";
+            setTimeout(() => counter.style.transform = "scale(1)", 200);
+        }
+    }
+
+    function showNotification(productName) {
+        const lang = localStorage.getItem('kingFaroukLang') || 'ar';
+        const msg = translations[lang].added_msg;
+        
+        let container = document.getElementById('notification-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.innerHTML = `<i class="fas fa-check"></i> <span>${productName} : ${msg}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => { toast.remove(); }, 3000);
+    }
+
+    // إضافة للمنتج
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('.menu-card');
+            const productName = this.getAttribute('data-product') || card.querySelector('h3').innerText;
+            const priceText = card.querySelector('.price').innerText;
+            const numericPrice = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+            const imgEl = card.querySelector('.card-img img');
+            const productImg = imgEl ? imgEl.getAttribute('src') : null;
+
+            let currentCart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+            const existingItem = currentCart.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                currentCart.push({ name: productName, price: numericPrice, quantity: 1, image: productImg });
+            }
+
+            localStorage.setItem('kingFaroukCart', JSON.stringify(currentCart));
+            showNotification(productName);
+            updateCartUI();
+        });
+    });
+
+    // الفلترة
+    const tabs = document.querySelectorAll('.menu-tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.getAttribute('data-filter');
+            
+            // نجلب العناصر من جديد لضمان تطبيق الفلتر على المنتجات المضافة حديثاً
+            const currentItems = document.querySelectorAll('.menu-card, .menu-category-title');
+            currentItems.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    function loadCustomMenuItems() {
+        const customItems = JSON.parse(localStorage.getItem('kingFaroukMenuItems')) || [];
+        const menuGrid = document.getElementById('menuGrid');
+        
+        customItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'menu-card custom-item';
+            card.setAttribute('data-category', item.category);
+            
+            let imgHtml = '';
+            if (item.image) {
+                imgHtml = `<div class="card-img"><img src="${item.image}" alt="${item.name}"></div>`;
+            }
+            
+            card.innerHTML = `
+                ${imgHtml}
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>${item.name}</h3>
+                        <span class="price">${item.price} EGP</span>
+                    </div>
+                    <p class="desc">${item.ingredients}</p>
+                    <button class="btn-gold add-to-cart-btn" data-product="${item.name}">
+                        <i class="fas fa-plus"></i> <span data-key="btn_add">إضافة للمنتج</span>
+                    </button>
+                </div>
+            `;
+            menuGrid.appendChild(card);
+        });
+
+        // تفعيل زر الإضافة للمنتجات الجديدة
+        document.querySelectorAll('.custom-item .add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.menu-card');
+                const productName = this.getAttribute('data-product') || card.querySelector('h3').innerText;
+                const priceText = card.querySelector('.price').innerText;
+                const numericPrice = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+                const imgEl = card.querySelector('.card-img img');
+                const productImg = imgEl ? imgEl.getAttribute('src') : null;
+
+                let currentCart = JSON.parse(localStorage.getItem('kingFaroukCart')) || [];
+                const existingItem = currentCart.find(item => item.name === productName);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    currentCart.push({ name: productName, price: numericPrice, quantity: 1, image: productImg });
+                }
+
+                localStorage.setItem('kingFaroukCart', JSON.stringify(currentCart));
+                showNotification(productName);
+                updateCartUI();
+            });
+        });
+    }
+
+    // عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCustomMenuItems();
+        applyCurrentLanguage();
+        updateCartUI();
+    });
+
+    window.onfocus = updateCartUI;
+</script>
+    
+</body>
+</html>
